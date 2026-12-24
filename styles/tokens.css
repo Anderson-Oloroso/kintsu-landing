@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Kintsu (v1.0.2) — Design Tokens
+   Aesthetic: Kintsugi + Old Money Editorial Minimalism
+   Themes:
+     - Dark (default): Laca Obsidiana + Oro Kintsugi
+     - Light: Papel Washi + Tinta Sumi
+   WCAG AAA-verified palette aligned with docs/ENTITY.md
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Surfaces & Text */
+  --bg: #0D0C0F;
+  --surface: #16141A;
+  --surface-variant: #201D26;
+  --on-surface: #F7F4EE;
+  --secondary: #B8B2A6;
+  --outline: #35313D;
+
+  /* Brand & Accent */
+  --primary: #D4AF37;
+  --primary-hover: #E5C158;
+  --primary-text: #D4AF37;
+  --on-primary: #0D0C0F;
+
+  /* Semantic Status */
+  --success: #5FA878;
+  --warning: #D9A043;
+  --info: #6E9DC4;
+
+  /* Four Pillars */
+  --pillar-craft: #D4AF37;
+  --pillar-body: #5FA878;
+  --pillar-mind: #6E9DC4;
+  --pillar-anchor: #B89B72;
+
+  /* Theme-Adaptive Surfaces, Tints & Scrims */
+  --header-bg: rgba(13, 12, 15, 0.84);
+  --surface-elevated: #1B1821;
+  --outline-subtle: rgba(247, 244, 238, 0.08);
+  --outline-gold: rgba(212, 175, 55, 0.34);
+  --primary-subtle: rgba(212, 175, 55, 0.12);
+  --primary-glow: rgba(212, 175, 55, 0.18);
+  --success-subtle: rgba(95, 168, 120, 0.14);
+  --success-border: rgba(95, 168, 120, 0.38);
+  --warning-subtle: rgba(217, 160, 67, 0.14);
+  --info-subtle: rgba(110, 157, 196, 0.14);
+  --backdrop-scrim: rgba(7, 6, 9, 0.78);
+
+  /* Photographic Background Scrims (AAA Legibility) */
+  --hero-scrim-start: rgba(13, 12, 15, 0.88);
+  --hero-scrim-mid: rgba(13, 12, 15, 0.78);
+  --hero-scrim-end: rgba(13, 12, 15, 0.96);
+  --editorial-scrim-start: rgba(13, 12, 15, 0.91);
+  --editorial-scrim-end: rgba(13, 12, 15, 0.86);
+
+  /* Phone Hardware Frame */
+  --device-bezel: #1B1920;
+  --device-edge: rgba(212, 175, 55, 0.35);
+  --device-screen-bg: #0A090C;
+
+  /* Elevation & Shadows */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.58);
+  --shadow-gold: 0 0 0 1px rgba(212, 175, 55, 0.24), 0 16px 40px rgba(0, 0, 0, 0.48);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Surfaces & Text */
+  --bg: #FBF9F5;
+  --surface: #FFFFFF;
+  --surface-variant: #F2EDE4;
+  --on-surface: #141318;
+  --secondary: #2E3440;
+  --outline: #D9D2C5;
+
+  /* Brand & Accent */
+  --primary: #9A7418;
+  --primary-hover: #826010;
+  --primary-text: #826010;
+  --on-primary: #FFFFFF;
+
+  /* Semantic Status */
+  --success: #246A41;
+  --warning: #8C5808;
+  --info: #2A5B84;
+
+  /* Four Pillars */
+  --pillar-craft: #826010;
+  --pillar-body: #246A41;
+  --pillar-mind: #2A5B84;
+  --pillar-anchor: #6E5535;
+
+  /* Theme-Adaptive Surfaces, Tints & Scrims */
+  --header-bg: rgba(251, 249, 245, 0.88);
+  --surface-elevated: #FFFFFF;
+  --outline-subtle: rgba(20, 19, 24, 0.08);
+  --outline-gold: rgba(154, 116, 24, 0.36);
+  --primary-subtle: rgba(154, 116, 24, 0.09);
+  --primary-glow: rgba(154, 116, 24, 0.14);
+  --success-subtle: rgba(36, 106, 65, 0.1);
+  --success-border: rgba(36, 106, 65, 0.34);
+  --warning-subtle: rgba(140, 88, 8, 0.1);
+  --info-subtle: rgba(42, 91, 132, 0.1);
+  --backdrop-scrim: rgba(20, 19, 24, 0.58);
+
+  /* Photographic Background Scrims (AAA Legibility on Washi) */
+  --hero-scrim-start: rgba(251, 249, 245, 0.92);
+  --hero-scrim-mid: rgba(251, 249, 245, 0.85);
+  --hero-scrim-end: rgba(251, 249, 245, 0.97);
+  --editorial-scrim-start: rgba(251, 249, 245, 0.93);
+  --editorial-scrim-end: rgba(251, 249, 245, 0.89);
+
+  /* Phone Hardware Frame */
+  --device-bezel: #1A181F;
+  --device-edge: rgba(154, 116, 24, 0.48);
+  --device-screen-bg: #0D0C0F;
+
+  /* Elevation & Shadows */
+  --shadow-sm: 0 2px 10px rgba(20, 19, 24, 0.05);
+  --shadow-md: 0 12px 32px rgba(20, 19, 24, 0.08);
+  --shadow-lg: 0 24px 60px rgba(20, 19, 24, 0.13);
+  --shadow-gold: 0 0 0 1px rgba(154, 116, 24, 0.24), 0 16px 38px rgba(20, 19, 24, 0.1);
+}
+
+/* ==========================================================================
+   Typography, Layout, Radii, Z-Index & Motion
+   ========================================================================== */
+:root {
+  /* Editorial Font Stacks */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-2xl: clamp(1.65rem, 2.8vw, 2.25rem);
+  --text-3xl: clamp(2.1rem, 4vw, 3.1rem);
+  --text-display: clamp(2.6rem, 5.2vw, 4.35rem);
+
+  /* Line Heights & Tracking */
+  --leading-tight: 1.08;
+  --leading-snug: 1.24;
+  --leading-normal: 1.62;
+  --leading-relaxed: 1.75;
+  --tracking-tight: -0.02em;
+  --tracking-editorial: 0.14em;
+
+  /* Layout Rhythm */
+  --container-max: 1180px;
+  --container-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-pad-y: clamp(4rem, 8vw, 7rem);
+  --header-height: 76px;
+
+  /* Border Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-device: 38px;
+  --radius-pill: 9999px;
+
+  /* Layering (z-index) */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 100;
+  --z-modal-backdrop: 900;
+  --z-modal: 950;
+  --z-toast: 1000;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

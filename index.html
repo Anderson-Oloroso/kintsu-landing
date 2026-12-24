@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kintsu v1.0.2 — Disciplina serena para días imperfectos | APK Android</title>
+  <meta name="description" content="Kintsu es la app Android offline-first de disciplina diaria con Modo Rescate, 3 Victorias Troncales y 100% privacidad local en SQLite. Descarga gratis el APK v1.0.2.">
+  <meta name="author" content="Henrik Anderson Oloroso García (@Anderson-Oloroso) · Lotus Neo">
+  <meta name="theme-color" content="#0D0C0F">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kintsu v1.0.2 — Disciplina serena para días imperfectos">
+  <meta property="og:description" content="Sistema diario offline-first para Android con Modo Rescate por nivel de energía, 3 Victorias Troncales y cero rastreo. Descarga directa del APK.">
+  <meta property="og:image" content="./assets/kintsu-phone-splash.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kintsu v1.0.2 — Disciplina serena para días imperfectos">
+  <meta name="twitter:description" content="App Android offline-first inspirada en el Kintsugi. Sin cuentas, sin permiso INTERNET, 100% local.">
+  <meta name="twitter:image" content="./assets/kintsu-phone-splash.png">
+
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+
+  <!-- Optional Google Fonts with graceful local fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="nav.skip">Saltar al contenido principal</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand-link" href="#inicio" aria-label="Kintsu Inicio">
+        <img class="brand-mark" src="./assets/kintsu-logo-only.png" alt="" width="34" height="34" decoding="async">
+        <span class="brand-wordmark">kintsu</span>
+        <span class="brand-version" data-release="version">v1.0.2</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#filosofia" data-i18n="nav.philosophy">Filosofía</a>
+        <a href="#beneficios" data-i18n="nav.benefits">Beneficios</a>
+        <a href="#rescate" data-i18n="nav.rescue">Modo Rescate</a>
+        <a href="#privacidad" data-i18n="nav.privacy">Privacidad</a>
+        <a href="#descargar" data-i18n="nav.download">Descargar</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="control-btn"
+          aria-label="Cambiar tema visual"
+          aria-pressed="false"
+          title="Cambiar entre tema oscuro y claro"
+        >
+          <span class="theme-icon" aria-hidden="true">☀</span>
+        </button>
+
+        <button
+          type="button"
+          id="lang-toggle"
+          class="control-btn"
+          aria-label="Cambiar idioma"
+          title="Switch language ES / EN"
+        >
+          ES
+        </button>
+
+        <a
+          id="header-download-btn"
+          class="btn btn-primary"
+          href="#descargar"
+          download="kintsu-v1.0.2.apk"
+          data-apk-link
+          data-i18n="nav.cta"
+        >
+          Descargar APK
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- 1. HERO -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content" data-reveal>
+            <p class="hero-eyebrow" data-i18n="hero.eyebrow">KINTSU · SISTEMA DIARIO OFFLINE-FIRST</p>
+            <h1 id="hero-title" class="hero-title" data-i18n="hero.title">
+              Disciplina serena para días imperfectos.
+            </h1>
+            <p class="hero-lead" data-i18n="hero.subtitle">
+              Una app Android minimalista inspirada en el Kintsugi: cuando tu energía cae, Kintsu recalibra tu jornada en segundos con Modo Rescate para que mantengas tu racha sin culpa, sin cuentas y sin conexión a internet.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                id="hero-download-btn"
+                class="btn btn-primary btn-lg"
+                href="#descargar"
+                download="kintsu-v1.0.2.apk"
+                data-apk-link
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span data-i18n="hero.ctaPrimary">Descargar APK v1.0.2</span>
+              </a>
+
+              <button
+                type="button"
+                id="open-install-modal"
+                class="btn btn-secondary btn-lg"
+                data-i18n="hero.ctaSecondary"
+              >
+                Cómo instalar en Android
+              </button>
+            </div>
+
+            <ul class="hero-meta" aria-label="Especificaciones de la versión">
+              <li class="hero-meta-item"><span data-release="version">v1.0.2</span></li>
+              <li class="hero-meta-item"><span data-release="apkSizeLabel">92.25 MB</span></li>
+              <li class="hero-meta-item" data-i18n="hero.metaPlatform">Android 8.0+</li>
+              <li class="hero-meta-item" data-i18n="hero.metaOffline">Sin internet</li>
+            </ul>
+          </div>
+
+          <div class="phone-stage" data-reveal>
+            <figure class="phone-frame" aria-label="Vista previa de la aplicación Kintsu en Android">
+              <div class="phone-screen">
+                <img
+                  src="./assets/kintsu-logo-vertical.png"
+                  alt="Pantalla principal de Kintsu en Android mostrando el emblema dorado Kintsugi"
+                  width="300"
+                  height="300"
+                  loading="eager"
+                  decoding="async"
+                >
+                <div class="phone-splash-bar" aria-hidden="true"><span class="phone-splash-fill"></span></div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FILOSOFÍA, MISIÓN Y VISIÓN -->
+    <section id="filosofia" class="section" aria-labelledby="philosophy-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="philosophy.eyebrow">FILOSOFÍA KINTSUGI</p>
+          <h2 id="philosophy-title" class="section-title" data-i18n="philosophy.title">
+            Lo que se agrieta no se descarta: se repara con oro.
+          </h2>
+          <p class="section-lead" data-i18n="philosophy.lead">
+            Las apps tradicionales castigan el cansancio con rachas rotas. Kintsu diseña la constancia real: proteger tu criterio en los días de baja energía.
+          </p>
+        </header>
+
+        <div class="philosophy-grid">
+          <article class="philosophy-card philosophy-card--gold" data-reveal>
+            <span class="philosophy-kicker">01 · MISIÓN</span>
+            <h3 data-i18n="philosophy.missionTitle">Misión</h3>
+            <p data-i18n="philosophy.missionBody">
+              Ofrecer una herramienta sobria, rápida y completamente privada que convierta la intención diaria en 3 victorias concretas, adaptando la carga a tu energía real sin ruido ni gamificación manipuladora.
+            </p>
+          </article>
+
+          <article class="philosophy-card philosophy-card--jade" data-reveal>
+            <span class="philosophy-kicker">02 · VISIÓN</span>
+            <h3 data-i18n="philosophy.visionTitle">Visión</h3>
+            <p data-i18n="philosophy.visionBody">
+              Demostrar que el software personal puede ser honesto, duradero y offline-first: sin suscripciones forzadas, sin vender tu atención y respetando tu ritmo humano a lo largo de los años.
+            </p>
+          </article>
+
+          <article class="philosophy-card philosophy-card--bronze" data-reveal>
+            <span class="philosophy-kicker">03 · KINTSUGI</span>
+            <h3 data-i18n="philosophy.kintsugiTitle">Filosofía Kintsugi</h3>
+            <p data-i18n="philosophy.kintsugiBody">
+              Inspirada en el arte japonés de unir la cerámica rota con laca y oro. Un día agotador no destruye tu disciplina: se convierte en una jornada de Modo Rescate que honra el proceso y sostiene el hábito.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="kintsugi-rule" aria-hidden="true">
+
+    <!-- 3. BENEFICIOS Y ARQUITECTURA DE PRODUCTO -->
+    <section id="beneficios" class="section section-alt" aria-labelledby="benefits-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="benefits.eyebrow">ARQUITECTURA DE PRODUCTO</p>
+          <h2 id="benefits-title" class="section-title" data-i18n="benefits.title">
+            Cuatro pilares humanos, seis mecanismos de precisión.
+          </h2>
+          <p class="section-lead" data-i18n="benefits.lead">
+            Cada bloque de Kintsu está diseñado para reducir fricción cognitiva y sostener el enfoque profundo.
+          </p>
+        </header>
+
+        <ul class="pillars-bar" aria-label="Cuatro pilares de Kintsu" data-reveal>
+          <li class="pillar-card" data-pillar="craft">
+            <span class="pillar-dot pillar-dot--craft" aria-hidden="true"></span>
+            <div>
+              <h3 class="pillar-name" data-i18n="pillars.craft">Oficio</h3>
+              <p class="pillar-desc" data-i18n="pillars.craftDesc">Trabajo profundo y maestría diaria.</p>
+            </div>
+          </li>
+          <li class="pillar-card" data-pillar="body">
+            <span class="pillar-dot pillar-dot--body" aria-hidden="true"></span>
+            <div>
+              <h3 class="pillar-name" data-i18n="pillars.body">Cuerpo y Temple</h3>
+              <p class="pillar-desc" data-i18n="pillars.bodyDesc">Energía física, descanso y resistencia.</p>
+            </div>
+          </li>
+          <li class="pillar-card" data-pillar="mind">
+            <span class="pillar-dot pillar-dot--mind" aria-hidden="true"></span>
+            <div>
+              <h3 class="pillar-name" data-i18n="pillars.mind">Mente y Voz</h3>
+              <p class="pillar-desc" data-i18n="pillars.mindDesc">Lectura, criterio y expresión clara.</p>
+            </div>
+          </li>
+          <li class="pillar-card" data-pillar="anchor">
+            <span class="pillar-dot pillar-dot--anchor" aria-hidden="true"></span>
+            <div>
+              <h3 class="pillar-name" data-i18n="pillars.anchor">Ancla</h3>
+              <p class="pillar-desc" data-i18n="pillars.anchorDesc">Vínculos, orden y serenidad interior.</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="benefits-grid">
+          <article class="benefit-card" data-reveal>
+            <span class="benefit-index">01</span>
+            <h3 data-i18n="benefits.card1Title">3 Victorias Troncales</h3>
+            <p data-i18n="benefits.card1Body">
+              En lugar de listas infinitas que generan parálisis, defines exactamente 3 bloques clave que determinan un Día Ganado.
+            </p>
+          </article>
+
+          <article class="benefit-card" data-reveal>
+            <span class="benefit-index">02</span>
+            <h3 data-i18n="benefits.card2Title">5 Perfiles de Jornada</h3>
+            <p data-i18n="benefits.card2Body">
+              Desde días de máxima profundidad hasta jornadas fragmentadas o recuperación activa: tu estructura cambia contigo.
+            </p>
+          </article>
+
+          <article class="benefit-card" data-reveal>
+            <span class="benefit-index">03</span>
+            <h3 data-i18n="benefits.card3Title">Incomodidad Voluntaria</h3>
+            <p data-i18n="benefits.card3Body">
+              Un reto breve y consciente cada día para templar el carácter y entrenar la voluntad fuera de la zona cómoda.
+            </p>
+          </article>
+
+          <article class="benefit-card" data-reveal>
+            <span class="benefit-index">04</span>
+            <h3 data-i18n="benefits.card4Title">Espejo Semanal de 3 min</h3>
+            <p data-i18n="benefits.card4Body">
+              Revisión guiada de 3 minutos para observar patrones reales de energía, ajustar cargas y cerrar la semana con claridad.
+            </p>
+          </article>
+
+          <article class="benefit-card" data-reveal>
+            <span class="benefit-index">05</span>
+            <h3 data-i18n="benefits.card5Title">Bitema + Letra Ajustable</h3>
+            <p data-i18n="benefits.card5Body">
+              Tema Obsidiana Nocturna y Papel Washi Claro con escala tipográfica ajustable para lectura serena a cualquier hora.
+            </p>
+          </article>
+
+          <article class="benefit-card" data-reveal>
+            <span class="benefit-index">06</span>
+            <h3 data-i18n="benefits.card6Title">Temporizador determinista</h3>
+            <p data-i18n="benefits.card6Body">
+              Basado en marcas de tiempo persistidas en SQLite: sigue exacto aunque bloquees la pantalla o cierres la app.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SIMULADOR INTERACTIVO — ENERGÍA Y MODO RESCATE -->
+    <section id="rescate" class="section" aria-labelledby="rescue-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="rescue.eyebrow">SIMULADOR EN VIVO</p>
+          <h2 id="rescue-title" class="section-title" data-i18n="rescue.title">
+            Prueba el Modo Rescate según tu energía.
+          </h2>
+          <p class="section-lead" data-i18n="rescue.lead">
+            Selecciona cómo te sientes hoy del 1 al 5. Cuando la energía baja a 1 o 2, Kintsu activa el Modo Rescate y protege tu continuidad.
+          </p>
+        </header>
+
+        <div class="rescue-lab is-rescue" id="rescue-simulator" data-rescue="true" data-reveal>
+          <div class="rescue-controls">
+            <div>
+              <h3 data-i18n="rescue.energyPrompt">Nivel de energía hoy</h3>
+              <p data-i18n="rescue.energyHint">Pulsa cualquier nivel del 1 al 5 para recalibrar tu jornada en tiempo real.</p>
+            </div>
+
+            <div class="energy-selector" role="group" aria-label="Selector de nivel de energía del 1 al 5">
+              <button type="button" class="energy-btn" data-energy="1" aria-pressed="false">1</button>
+              <button type="button" class="energy-btn is-active" data-energy="2" aria-pressed="true">2</button>
+              <button type="button" class="energy-btn" data-energy="3" aria-pressed="false">3</button>
+              <button type="button" class="energy-btn" data-energy="4" aria-pressed="false">4</button>
+              <button type="button" class="energy-btn" data-energy="5" aria-pressed="false">5</button>
+            </div>
+
+            <div class="energy-label">
+              <span data-i18n="rescue.scaleLow">1 · Agotado</span>
+              <strong id="energy-readout">2 / 5 · Baja</strong>
+              <span data-i18n="rescue.scaleHigh">5 · Plena</span>
+            </div>
+
+            <div class="rescue-banner" id="rescue-banner" role="status" aria-live="polite">
+              <span class="rescue-banner-badge" id="rescue-banner-badge">RESCATE</span>
+              <div>
+                <strong id="rescue-banner-title" data-i18n="rescue.bannerActiveTitle">Modo Rescate Activado</strong>
+                <p id="rescue-banner-desc" data-i18n="rescue.bannerActiveDesc">
+                  Tus 3 Victorias Troncales se comprimen a su versión mínima viable para honrar el día sin quemarte.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rescue-output">
+            <div class="rescue-output-header">
+              <div class="rescue-summary-time">
+                <span data-i18n="rescue.totalLoadLabel">Carga total:</span>
+                <strong id="rescue-total-load">165 min → 50 min</strong>
+              </div>
+              <span class="day-won-badge" id="rescue-streak-badge" data-i18n="rescue.streakBadge">
+                Día Ganado · Racha intacta
+              </span>
+            </div>
+
+            <ul class="rescue-tasks" id="rescue-tasks" aria-label="Tareas recalibradas según energía">
+              <li class="task-card is-rescued" data-pillar="craft" data-task-index="0">
+                <div class="task-info">
+                  <p class="task-title" data-i18n="rescue.task1">Bloque de trabajo profundo</p>
+                  <p class="task-meta" data-i18n="pillars.craft">Oficio</p>
+                </div>
+                <div class="task-duration">
+                  <span class="duration-original" data-task-base="0">90 min</span>
+                  <span class="duration-arrow" data-task-arrow="0" aria-hidden="true">→</span>
+                  <span class="duration-current duration-rescued" data-task-time="0">25 min</span>
+                </div>
+              </li>
+
+              <li class="task-card is-rescued" data-pillar="body" data-task-index="1">
+                <div class="task-info">
+                  <p class="task-title" data-i18n="rescue.task2">Entrenamiento y movilidad</p>
+                  <p class="task-meta" data-i18n="pillars.body">Cuerpo y Temple</p>
+                </div>
+                <div class="task-duration">
+                  <span class="duration-original" data-task-base="1">45 min</span>
+                  <span class="duration-arrow" data-task-arrow="1" aria-hidden="true">→</span>
+                  <span class="duration-current duration-rescued" data-task-time="1">15 min</span>
+                </div>
+              </li>
+
+              <li class="task-card is-rescued" data-pillar="mind" data-task-index="2">
+                <div class="task-info">
+                  <p class="task-title" data-i18n="rescue.task3">Lectura y escritura reflexiva</p>
+                  <p class="task-meta" data-i18n="pillars.mind">Mente y Voz</p>
+                </div>
+                <div class="task-duration">
+                  <span class="duration-original" data-task-base="2">30 min</span>
+                  <span class="duration-arrow" data-task-arrow="2" aria-hidden="true">→</span>
+                  <span class="duration-current duration-rescued" data-task-time="2">10 min</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRIVACIDAD E INGENIERÍA OFFLINE-FIRST -->
+    <section id="privacidad" class="section privacy-section" aria-labelledby="privacy-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="privacy.eyebrow">PRIVACIDAD VERIFICABLE</p>
+          <h2 id="privacy-title" class="section-title" data-i18n="privacy.title">
+            Tu disciplina no es un producto. Ingeniería 100% local.
+          </h2>
+          <p class="section-lead" data-i18n="privacy.lead">
+            No son promesas de marketing: son decisiones verificables directamente en el manifiesto del APK.
+          </p>
+        </header>
+
+        <div class="privacy-grid">
+          <article class="privacy-card" data-reveal>
+            <span class="privacy-tag">SQLite WAL</span>
+            <h3 data-i18n="privacy.card1Title">SQLite WAL Local</h3>
+            <p data-i18n="privacy.card1Body">
+              Todos tus días, reflexiones y rachas viven en una base de datos SQLite en modo Write-Ahead Logging dentro de tu dispositivo.
+            </p>
+          </article>
+
+          <article class="privacy-card" data-reveal>
+            <span class="privacy-tag">0 permisos red</span>
+            <h3 data-i18n="privacy.card2Title">Sin permiso INTERNET</h3>
+            <p data-i18n="privacy.card2Body">
+              El APK de producción ni siquiera solicita android.permission.INTERNET: es técnicamente imposible enviar datos fuera del teléfono.
+            </p>
+          </article>
+
+          <article class="privacy-card" data-reveal>
+            <span class="privacy-tag">Zero Tracking</span>
+            <h3 data-i18n="privacy.card3Title">Sin cuentas ni telemetría</h3>
+            <p data-i18n="privacy.card3Body">
+              Sin registro por correo, sin analytics de terceros, sin anuncios y sin servidores remotos que puedan cerrar o filtrar tu diario.
+            </p>
+          </article>
+
+          <article class="privacy-card" data-reveal>
+            <span class="privacy-tag">aapt2 verified</span>
+            <h3 data-i18n="privacy.card4Title">allowBackup=false · aapt2</h3>
+            <p data-i18n="privacy.card4Body">
+              Compilación endurecida con android:allowBackup="false" verificada con aapt2 para evitar copias no autorizadas en la nube.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DESCARGA E INSTALACIÓN DEL APK -->
+    <section id="descargar" class="section" aria-labelledby="download-title">
+      <div class="container">
+        <div class="download-panel" data-reveal>
+          <div class="download-primary">
+            <div>
+              <p class="section-eyebrow" data-i18n="download.eyebrow">DESCARGA DIRECTA ANDROID</p>
+              <h2 id="download-title" class="download-title" data-i18n="download.title">
+                Instala Kintsu v1.0.2 en menos de un minuto.
+              </h2>
+              <p class="download-lead" data-i18n="download.lead">
+                Descarga el paquete APK firmado directamente o escanea el código QR desde tu teléfono Android.
+              </p>
+            </div>
+
+            <div class="download-cta-row">
+              <a
+                id="main-download-btn"
+                class="btn btn-primary download-cta"
+                href="#descargar"
+                download="kintsu-v1.0.2.apk"
+                data-apk-link
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.523 15.341a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm-11.046 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152L17.13 8.95C15.61 8.257 13.865 7.87 12 7.87c-1.865 0-3.61.387-5.13 1.08L4.84 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C3.005 11.01 1 14.12 1 17.75h22c0-3.63-2.005-6.74-5.118-8.429z"/>
+                </svg>
+                <span data-i18n="download.cta">Descargar Kintsu APK (v1.0.2)</span>
+              </a>
+
+              <button type="button" class="btn btn-secondary" data-open-install-modal data-i18n="hero.ctaSecondary">
+                Cómo instalar en Android
+              </button>
+            </div>
+
+            <div class="apk-meta" aria-label="Metadatos del paquete APK">
+              <span data-release="version">v1.0.2</span>
+              <span data-release="apkSizeLabel">92.25 MB</span>
+              <span data-release="packageId">com.andersonoloroso.kintsu</span>
+              <span data-release="platform">Android 8.0+</span>
+            </div>
+
+            <div class="sha256-box">
+              <div class="sha256-header">
+                <span class="sha256-label">SHA-256 VERIFICABLE</span>
+                <button type="button" id="copy-sha-btn" class="copy-btn" data-i18n="download.copySha">
+                  Copiar SHA-256
+                </button>
+              </div>
+              <code id="apk-sha256" class="sha256-value" data-release="sha256">Cargando firma SHA-256…</code>
+            </div>
+          </div>
+
+          <aside class="download-secondary" aria-label="Código QR y guía rápida de instalación">
+            <div class="qr-card">
+              <div id="apk-qr-container" class="qr-frame" aria-live="polite"></div>
+              <div class="qr-copy">
+                <h3 data-i18n="download.qrTitle">Escanea desde tu Android</h3>
+                <p data-i18n="download.qrCaption">
+                  Apunta la cámara de tu teléfono para descargar el archivo APK directamente sin intermediarios.
+                </p>
+              </div>
+            </div>
+
+            <ol class="install-steps" aria-label="Pasos para instalar el APK en Android">
+              <li>
+                <span>
+                  <strong data-i18n="download.step1Title">Descarga el APK</strong> —
+                  <span data-i18n="download.step1Body">guarda kintsu-v1.0.2.apk en tu teléfono desde el botón o el código QR.</span>
+                </span>
+              </li>
+              <li>
+                <span>
+                  <strong data-i18n="download.step2Title">Permite orígenes desconocidos</strong> —
+                  <span data-i18n="download.step2Body">acepta instalar apps desde tu navegador o gestor de archivos al abrir el APK.</span>
+                </span>
+              </li>
+              <li>
+                <span>
+                  <strong data-i18n="download.step3Title">Abre Kintsu y define tu día</strong> —
+                  <span data-i18n="download.step3Body">sin cuentas ni internet: elige tu energía y tus 3 Victorias Troncales.</span>
+                </span>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL ACCESIBLE DE INSTALACIÓN -->
+  <div id="install-modal" class="modal-backdrop" hidden>
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="install-modal-title"
+      aria-describedby="install-modal-desc"
+    >
+      <div class="modal-header">
+        <h2 id="install-modal-title" class="modal-title" data-i18n="modal.title">Cómo instalar Kintsu en Android</h2>
+        <button
+          type="button"
+          id="close-install-modal"
+          class="modal-close"
+          aria-label="Cerrar ventana"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p id="install-modal-desc" data-i18n="modal.lead">
+          Kintsu se distribuye como APK directo y firmado sin depender de tiendas ni cuentas en la nube.
+        </p>
+
+        <ol class="install-steps">
+          <li>
+            <span data-i18n="modal.step1">Descarga kintsu-v1.0.2.apk y toca el archivo desde tus notificaciones o carpeta Descargas.</span>
+          </li>
+          <li>
+            <span data-i18n="modal.step2">Si Android muestra el aviso de seguridad, toca Ajustes → Permitir desde esta fuente.</span>
+          </li>
+          <li>
+            <span data-i18n="modal.step3">Pulsa Instalar. Opcionalmente verifica el hash SHA-256 publicado en esta página.</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal data-i18n="modal.close">
+          Entendido
+        </button>
+        <a
+          id="modal-download-btn"
+          class="btn btn-primary"
+          href="#descargar"
+          download="kintsu-v1.0.2.apk"
+          data-apk-link
+          data-i18n="modal.cta"
+        >
+          Descargar APK v1.0.2
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#inicio" class="footer-brand-lockup" aria-label="Kintsu — Inicio">
+            <img
+              src="./assets/kintsu-logo-only.png"
+              alt="Emblema Kintsugi de Kintsu"
+              class="footer-brand-mark"
+              width="36"
+              height="36"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="footer-brand-wordmark">kintsu</span>
+            <span class="brand-version" data-release="version">1.0.2</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">Disciplina serena para días imperfectos.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Enlaces del pie de página">
+          <a href="#filosofia" data-i18n="nav.philosophy">Filosofía</a>
+          <a href="#beneficios" data-i18n="nav.benefits">Beneficios</a>
+          <a href="#rescate" data-i18n="nav.rescue">Modo Rescate</a>
+          <a href="#privacidad" data-i18n="nav.privacy">Privacidad</a>
+          <a id="footer-github-link" href="https://github.com/Anderson-Oloroso" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+
+      <div class="footer-credits">
+        <span>
+          <span data-release="author">Henrik Anderson Oloroso García (@Anderson-Oloroso)</span>
+          ·
+          <span data-release="brandStudio">Lotus Neo</span>
+        </span>
+        <span>Kintsu <span data-release="version">v1.0.2</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
