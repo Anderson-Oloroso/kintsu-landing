@@ -1,0 +1,68 @@
+name: Publish APK Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.2)"
+        required: true
+        type: string
+      apk_url:
+        description: "Direct HTTPS URL to the signed APK artifact"
+        required: true
+        type: string
+      expected_sha256:
+        description: "Expected SHA-256 hex digest of the APK"
+        required: true
+        type: string
+      asset_name:
+        description: "Filename for the uploaded release asset"
+        required: true
+        default: "kintsu-v1.0.2.apk"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      APK_URL: ${{ inputs.apk_url }}
+      EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+      ASSET_NAME: ${{ inputs.asset_name }}
+    steps:
+      - name: Download signed APK from artifact URL
+        run: |
+          set -euo pipefail
+          curl -fSL --retry 5 --retry-delay 3 -o "${ASSET_NAME}" "${APK_URL}"
+          ls -lh "${ASSET_NAME}"
+
+      - name: Verify SHA-256 integrity
+        run: |
+          set -euo pipefail
+          ACTUAL="$(sha256sum "${ASSET_NAME}" | awk '{print toupper($1)}')"
+          EXPECTED="$(echo "${EXPECTED_SHA256}" | tr '[:lower:]' '[:upper:]' | xargs)"
+          echo "Expected: ${EXPECTED}"
+          echo "Actual:   ${ACTUAL}"
+          if [ "${ACTUAL}" != "${EXPECTED}" ]; then
+            echo "::error::SHA-256 mismatch!"
+            exit 1
+          fi
+
+      - name: Create or update GitHub Release
+        run: |
+          set -euo pipefail
+          NOTES="APK firmado de Kintsu ${TAG} (Android 8.0+, API 26-35, 100% Offline-First, sin permiso INTERNET ni AD_ID, allowBackup=false).
+
+          SHA-256: \`${EXPECTED_SHA256}\`"
+          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${ASSET_NAME}" --repo "${GITHUB_REPOSITORY}" --clobber
+          else
+            gh release create "${TAG}" "${ASSET_NAME}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "Kintsu ${TAG} (Android APK)" \
+              --notes "${NOTES}"
+          fi
